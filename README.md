@@ -106,6 +106,14 @@ The repository is organised by problem set:
 
 The SQLite database is created in the application's `instance` directory.
 
+## Certificate
+
+I earned the **CS50x: Introduction to Computer Science** certificate from Harvard University.
+
+[![CS50x Certificate](https://certificates.cs50.io/cb847162-9e05-4729-ba02-473cf1cd9c0f.png?size=letter)](https://certificates.cs50.io/cb847162-9e05-4729-ba02-473cf1cd9c0f.png?size=letter)
+
+[View certificate](https://certificates.cs50.io/cb847162-9e05-4729-ba02-473cf1cd9c0f.png?size=letter)
+
 ## Skills Practised
 
 - C programming and Python
