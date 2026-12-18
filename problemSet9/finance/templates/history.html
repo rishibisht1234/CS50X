@@ -1,0 +1,50 @@
+{% extends "layout.html" %}
+
+{% block title %}
+History
+{% endblock %}
+
+{% block main %}
+<div class="container mt-4">
+    <div class="table-responsive">
+        <table class="table table-striped table-bordered table-hover text-center align-middle">
+            <thead class="table-primary">
+                <tr>
+                    <th>Stock</th>
+                    <th>Shares</th>
+                    <th>Price</th>
+                    <th>Type</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for t in transactions %}
+                {% if t['type'] == 'BUY'%}
+                <tr class='table-danger'>
+                    <td>{{ t['symbol'] }}</td>
+                    <td>{{ t['shares'] }}</td>
+                    <td>{{ t['price'] | usd}}</td>
+                    <td>{{ t['type'] }}</td>
+                    <td>{{ t['date'] }}</td>
+                    <td>{{ t['time'] }}</td>
+                </tr>
+                {%else%}
+                <tr class='table-success'>
+                    <td>{{ t['symbol'] }}</td>
+                    <td>{{ t['shares'] }}</td>
+                    <td>{{ t['price'] | usd}}</td>
+                    <td>{{ t['type'] }}</td>
+                    <td>{{ t['date'] }}</td>
+                    <td>{{ t['time'] }}</td>
+                </tr>
+                {%endif%}
+                {% endfor %}
+            </tbody>
+        </table>
+
+
+    </div>
+
+</div>
+{% endblock %}

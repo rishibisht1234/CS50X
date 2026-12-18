@@ -1,0 +1,24 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Quote
+{% endblock %}
+
+{% block main %}
+    <form action="/quote" method="post" class="w-50 mx-auto">
+          <div class="mb-3">
+            <label class="form-label">Stock Symbol</label>
+        <input
+            autocomplete="off"
+            class="form-control"
+            name="symbol"
+            placeholder="Enter stock symbol"
+            type="text"
+            min="1"
+            required
+        >
+    </div>
+
+    <button class="btn btn-primary w-100" type="submit">Search</button>
+    </form>
+{% endblock %}

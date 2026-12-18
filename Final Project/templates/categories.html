@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Categories - LedgerLite{% endblock %}
+
+{% block content %}
+<section class="toolbar">
+    <div>
+        <p class="eyebrow">Customize</p>
+        <h1>Categories</h1>
+    </div>
+</section>
+
+<section class="content-grid">
+    <form method="post" class="form-panel compact">
+        <h2>Add category</h2>
+        <label>
+            Name
+            <input name="name" maxlength="40" required>
+        </label>
+        <label>
+            Type
+            <select name="type" required>
+                <option value="expense">Expense</option>
+                <option value="income">Income</option>
+            </select>
+        </label>
+        <button type="submit">Add category</button>
+    </form>
+
+    <div>
+        <h2>Your categories</h2>
+        <ul class="category-list">
+            {% for category in categories %}
+                <li>
+                    <span>{{ category.name }}</span>
+                    <small class="pill {{ category.type }}">{{ category.type }}</small>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+</section>
+{% endblock %}

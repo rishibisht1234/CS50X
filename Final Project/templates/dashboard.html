@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - LedgerLite{% endblock %}
+
+{% block content %}
+<section class="toolbar">
+    <div>
+        <p class="eyebrow">Monthly overview</p>
+        <h1>{{ month }}</h1>
+    </div>
+    <a class="button-link" href="{{ url_for('new_transaction') }}">Add transaction</a>
+</section>
+
+<section class="summary-grid">
+    <article class="summary income">
+        <span>Income</span>
+        <strong>${{ "%.2f"|format(income) }}</strong>
+    </article>
+    <article class="summary expense">
+        <span>Expenses</span>
+        <strong>${{ "%.2f"|format(expense) }}</strong>
+    </article>
+    <article class="summary balance">
+        <span>Balance</span>
+        <strong>${{ "%.2f"|format(balance) }}</strong>
+    </article>
+</section>
+
+<form class="filters" method="get">
+    <label>
+        Month
+        <input type="month" name="month" value="{{ month }}">
+    </label>
+    <label>
+        Type
+        <select name="type">
+            <option value="all" {% if transaction_type == "all" %}selected{% endif %}>All</option>
+            <option value="income" {% if transaction_type == "income" %}selected{% endif %}>Income</option>
+            <option value="expense" {% if transaction_type == "expense" %}selected{% endif %}>Expense</option>
+        </select>
+    </label>
+    <label>
+        Search
+        <input name="q" value="{{ search }}" placeholder="Description or category">
+    </label>
+    <button type="submit">Apply</button>
+</form>
+
+<section class="content-grid">
+    <div>
+        <h2>Transactions</h2>
+        {% if transactions %}
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Description</th>
+                            <th>Category</th>
+                            <th>Type</th>
+                            <th>Amount</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for transaction in transactions %}
+                            <tr>
+                                <td>{{ transaction.transaction_date }}</td>
+                                <td>{{ transaction.description }}</td>
+                                <td>{{ transaction.category_name }}</td>
+                                <td><span class="pill {{ transaction.type }}">{{ transaction.type }}</span></td>
+                                <td>${{ "%.2f"|format(transaction.amount) }}</td>
+                                <td class="actions">
+                                    <a href="{{ url_for('edit_transaction', transaction_id=transaction.id) }}">Edit</a>
+                                    <form method="post" action="{{ url_for('delete_transaction', transaction_id=transaction.id) }}" data-confirm="Delete this transaction?">
+                                        <button type="submit" class="link-button">Delete</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p class="empty">No transactions match this view yet.</p>
+        {% endif %}
+    </div>
+
+    <aside>
+        <h2>Top categories</h2>
+        {% if category_totals %}
+            <ul class="category-list">
+                {% for category in category_totals %}
+                    <li>
+                        <span>
+                            {{ category.name }}
+                            <small>{{ category.type }}</small>
+                        </span>
+                        <strong>${{ "%.2f"|format(category.total) }}</strong>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="empty">Add transactions to see category totals.</p>
+        {% endif %}
+    </aside>
+</section>
+{% endblock %}

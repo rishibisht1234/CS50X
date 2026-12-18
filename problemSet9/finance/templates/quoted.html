@@ -1,0 +1,33 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Quoted
+{% endblock %}
+
+{% block main %}
+<div class="d-flex justify-content-center mt-4">
+    <div class="card shadow-sm text-center" style="width: 22rem;">
+        <div class="card-body">
+            <h4 class="card-title mb-2">
+                {{ stock['name'] }}
+            </h4>
+            <h6 class="text-muted mb-3">
+                {{ stock['symbol'] }}
+            </h6>
+
+            <p class="fs-2 fw-bold mb-4">
+                {{ stock['price'] | usd }}
+            </p>
+
+            <div class="d-flex justify-content-between">
+                <span class="text-muted">Symbol</span>
+                <span>{{ stock['symbol'] }}</span>
+            </div>
+            <div class="d-flex justify-content-between">
+                <span class="text-muted">Price</span>
+                <span>{{ stock['price'] | usd }}</span>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
